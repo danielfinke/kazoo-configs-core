@@ -88,7 +88,7 @@ restart() {
 status() {
     cd ${HOME}
     for i in `pidof ${BEAM}`; do
-        if cat /proc/$i/cmdline | grep -Eq "name[^\-]+${NAME}"; then
+        if cat -A /proc/$i/cmdline | grep -Eq "name[^\-]+${NAME}"; then
             /usr/sbin/sup -n ${NAME} kz_nodes status
             RETVAL=$?
         fi
